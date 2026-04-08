@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>Prontuário Medicinar LocMed</title>
+</head>
+<body>
+    <!--Navbar-->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-fluid justify-content-center">
+            <span class="navbar-brand mb-0 h1">Prontuário Eletrônico</span>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <form>
+            <!--Dados do defunto-->
+           <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Dados do Paciente
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6>Digite seu nome:</h6>
+                            <input id="nome" name="nome" minlength="3" maxlength="64" placeholder="Ex: Isaque dos Santos" type="text" required></div>
+                        <div class="col-md-3 mb-3">
+                             <h6>Coloque sua idade:</h6>
+                            <input id="idade" name="idade" placeholder="Ex: 35" type="number" required></div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                             <h6>Qual seu gênero?</h6>
+                            <select id="genero" name="genero" required>
+                                <option value="genero1">Masculino</option>
+                                <option value="genero2">Feminino</option>
+                                <option value="genero3">Prefiro não me identificar</option>
+                            </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Sinais Vitais-->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Sinais Vitais
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <h6>Temperatura</h6>
+                            <input type="number" placeholder="C°" required maxlength="3">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h6>Batimentos cardíacos</h6>
+                            <input type="number" required placeholder="BPM" maxlength="3">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h6>Pressão Arterial (mmHg)</h6>
+                            <input type="number" name="pressao" required id="pressao" placeholder="Ex: 120/80">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h6>Saturação O2 (%)</h6>
+                            <input type="number" name="saturacao" id="saturacao" placeholder="Ex: 98%" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Evolução do defunto-->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Evolução do Paciente
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="mb-3">
+                            <h6>Anotações de Enfermagem / Médicas:</h6>
+                            <input type="text" maxlength="256" placeholder="Descreva a situação atual do paciente" name="descricao" id="descricao" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Medicação-->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Medicação
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Medicamento</th>
+                                    <th scope="col">Dosagem</th>
+                                    <th scope="col">Via</th>
+                                    <th scope="col">Frequência</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dipirona Sódica</td>
+                                    <td>1g (1 ampola)</td>
+                                    <td>IV (Intravenosa)</td>
+                                    <td>De 6 em 6 horas (se dor ou febre)</td>
+                                </tr>
+                                <tr>
+                                    <td>Ceftriaxona</td>
+                                    <td>1g</td>
+                                    <td>IV (Intravenosa)</td>
+                                    <td>De 12 em 12 horas</td>
+                                </tr>
+                                <tr>
+                                    <td>Ondansetrona</td>
+                                    <td>4mg</td>
+                                    <td>IV (Intravenosa)</td>
+                                    <td>De 8 em 8 horas (se náusea)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultado" class="alert alert-secondary d-none text-center"></div>
+                <div class="text-end mb-5">
+                    <button class="btn btn-primary d-flex justify-content-center" type="submit">Salvar Prontuário</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+<div class="toast position-fixed bottom-0 end-0 p-3" id="toastsucesso">
+    <div class="toast-header">
+        <strong class="me-auto">Sistema</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body">
+        Prontuário salvo com sucesso!
+    </div>
+</div>
+</body>
+</html>
